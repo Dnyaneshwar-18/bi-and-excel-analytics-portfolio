@@ -1,6 +1,6 @@
 # BI & Excel Analytics Portfolio
 
-A curated portfolio of interactive **Power BI** and **Microsoft Excel** business intelligence dashboards demonstrating star-schema data modeling, DAX measures and visual calculations, Power Pivot modeling, PivotTables, and executive KPI reporting.
+A curated portfolio of interactive **Power BI** and **Microsoft Excel** business intelligence dashboards demonstrating star-schema data modeling, DAX measures and visual calculations, Power Pivot KPI modeling, PivotTables, and executive sales reporting.
 
 ## Repository Structure
 
@@ -11,7 +11,10 @@ bi-and-excel-analytics-portfolio/
 ├── excel/
 │   └── sales_kpi_dashboard.xlsx
 ├── screenshots/
-│   └── .gitkeep
+│   ├── table_data.png
+│   ├── PowerBI_dasboard.png
+│   ├── KPI-applied.png
+│   └── regionwise_data_chart.png
 └── README.md
 ```
 
@@ -19,78 +22,54 @@ bi-and-excel-analytics-portfolio/
 
 ## 1. Power BI — Retail Sales & Executive Analytics (`powerbi/retail_sales_dashboard.pbix`)
 
-![Preview](screenshots/powerbi_page1_overview.png)
-![Preview](screenshots/powerbi_page2_time_and_metrics.png)
-![Preview](screenshots/powerbi_page3_ai_decomposition.png)
+### Pages 1 & 2: Regional Slicers, Time Intelligence & Dynamic Metric Picker
+![Power BI Pages 1 and 2 — Regional Overview, DAX Time Intelligence, Field Parameter Picker, and Running Sum](screenshots/table_data.png)
+
+### Page 3: Forecast Trend, Decomposition Tree & Key Influencers AI Visuals
+![Power BI Page 3 — Product Breakdown, Monthly Forecast Line, Decomposition Tree, and Key Influencers](screenshots/PowerBI_dasboard.png)
 
 ### Data Model & Architecture
-- **Star Schema:** `Fact_Sales` joined to `Dim_Customers`, `Dim_Products`, and `Dim_Date` (including a `Year Hierarchy`: Year → Quarter → Month → Day).
-- **Dynamic Field Parameters:** `Metric picker` and `Metric picker sum` parameter tables enabling users to toggle report tables dynamically between `Total Sales` and `sum of quantity`.
+- **Star Schema:** `Fact_Sales` joined to `Dim_Customers`, `Dim_Products`, and `Dim_Date` (with `Year Hierarchy`: Year → Quarter → Month → Day).
+- **Dynamic Field Parameters:** `Metric picker` and `Metric picker sum` parameter tables allowing dynamic toggling between `sum of quantity` (`592` total units) and `Total Sales` (`₹ 5,45,228.61`).
 
-### Report Pages, Visuals & DAX Logic
-1. **Page 1 — Regional & Product Performance Overview:**
-   - **KPI Cards:** `Total Sales`, `sales of east region`, and `filter`.
-   - **Interactive Filtering:** `Region` slicer (`Dim_Customers[Region]`).
-   - **Matrix / PivotTables:** Regional drill-down (`Region Grouping` → `ProductName`) showing `Sum of Totalsales`, `unique customer`, and `Total Sales`; product-level transaction view (`ProductName` → `SaleID`) tracking `High Value Sale`.
-2. **Page 2 — Time Intelligence & Dynamic Metrics:**
-   - **Date Hierarchy Matrix:** Drillable `Total Sales` breakdown across `Year → Quarter → Month → Day`.
-   - **DAX Visual Calculation:** Product sales table using `RUNNINGSUM([Total Sales])` to compute cumulative running revenue across products.
-   - **Dynamic Metric Switcher:** `Metric picker sum` slicer driving a field-parameterized table between `sum of quantity` and `Total Sales`.
-3. **Page 3 — Root-Cause & AI Analytics:**
-   - **Page & Visual Filters:** Category filter (`Dim_Products[Category]`) and `UnitPrice` threshold filter.
-   - **Distribution & Trend Visuals:** Product share Pie Charts, `Total Sales` by `ProductName` Bar Chart, and `Year Hierarchy` Line Chart.
-   - **AI Visuals:** **Decomposition Tree** breaking down `Sum of Totalsales` across the date hierarchy, plus two **Key Influencers** visuals (`keyInfluencers` analyzing `UnitPrice` impact and `topProfiles` analyzing `sum of quantity` drivers on `Totalsales`).
+### Report Pages, Visuals & Verified Metrics
+1. **Page 1 — Regional & Product Performance Overview (Right Panel in `table_data.png`):**
+   - **Interactive `Region` Slicer:** Filtering to `East` updates the `Total Sales` KPI card to **`₹ 266.02K`** (matching the `sales of east region` card at **`266.02K`**), alongside a `filter` KPI card (`176K`).
+   - **Regional & Product Matrices:** `Region Grouping` (`Zone 3`) matrix displaying `Sum of Totalsales` (`2,66,023.95`), `unique customer` (`10`), and `Total Sales`, plus a product matrix tracking `First High Value Sale` (`High`) across Laptop, Monitor, Mouse, Smartphone, and Tablet.
+2. **Page 2 — DAX Time Intelligence & Visual Calculations (Left Panel in `table_data.png`):**
+   - **Time-Intelligence Matrix:** Compares `Total Sales`, `Last Year Sales`, `MTD sales with filter`, and `sales margin` across `2023` (`₹ 2,80,637.96` sales, `56,127.59` margin) and `2024` (`₹ 2,64,590.65` sales, `₹ 2,80,637.96` prior-year sales, `52,918.13` margin; grand total **`₹ 5,45,228.61`** sales and **`1,09,045.72`** margin).
+   - **DAX Visual Calculation (`RUNNINGSUM`):** Computes cumulative `Running sum` across products from Laptop (`74,678.50`) through Tablet (`5,45,228.61`).
+   - **Dynamic Metric Switcher:** `Metric picker sum` slicer controlling a parameterized product table (`592` total quantity, `₹ 5,45,228.61` total sales).
+3. **Page 3 — Forecasting & AI Root-Cause Analytics (`PowerBI_dasboard.png`):**
+   - **Product Share & Category Mix:** `Count of Category by ProductName` pie chart, `Total Sales by ProductName` bar chart, and product revenue pie chart led by Mouse (`₹ 185.87K` / `34.09%`), Monitor (`₹ 141.75K` / `26%`), Smartphone (`₹ 94.70K` / `17.37%`), Laptop (`₹ 74.68K` / `13.7%`), and Tablet (`₹ 48.23K` / `8.85%`).
+   - **Time-Series Forecast:** `Sum of Totalsales by Month` line chart with an analytical forecast confidence band extending beyond Month 12.
+   - **Decomposition Tree:** Interactive drill-down of `Sum of Totalsales` (`5,45,228.61`) across `Year → Quarter → Month → Day`.
+   - **Key Influencers & Top Segments:** Left visual identifies `Sum of UnitPrice` increases (`417.87`) driving an average `1.18K` increase in `Totalsales` (with scatter regression plot); right visual isolates `Top segments` when `Totalsales` is `Low` (`Segment 1`: average `789.3`, population count `49`).
 
 ---
 
 ## 2. Excel — Sales & KPI Analytics Dashboard (`excel/sales_kpi_dashboard.xlsx`)
 
-![Preview](screenshots/excel_dashboard_overview.png)
-![Preview](screenshots/excel_kpi_visuals.png)
+### Power Pivot KPI Status Tracking (`kpi-visual` Sheet)
+![Excel Power Pivot KPI Status — Daily totalsale, Target Achievement %, and Traffic-Light Status Indicators](screenshots/KPI-applied.png)
+
+### Regional Sales PivotTable & PivotChart (`Sheet5`)
+![Excel Regional Sales PivotTable and Column Chart — East, North, South, and West Sales](screenshots/regionwise_data_chart.png)
 
 ### Workbook Architecture
-- **11 Worksheets** including dedicated presentation sheets (`Dashboard`, `combo chart`, `kpi-visual`) alongside supporting analytical sheets.
-- **9 PivotTables** and **9 Charts** driven by an embedded **Power Pivot Data Model**.
-- **Interactive Controls:** **2 Slicers** and **2 Timelines** for filtering across Regions (`East`, `North`, `South`, `West`), Product Categories (`Electronics`, `Books`, `Furniture`, `Clothing`, `Food`), and Quarters (`2023Q1`–`2024Q1`).
+- **11 Worksheets** including `Dashboard`, `combo chart`, `kpi-visual`, and supporting Pivot/model sheets.
+- **9 PivotTables** and **9 Charts** backed by an embedded **Power Pivot Data Model** (`KPI_Data`), with **2 Slicers** and **2 Timelines** across Regions (`East`, `North`, `South`, `West`), Product Categories (`Electronics`, `Books`, `Furniture`, `Clothing`, `Food`), and Quarters (`2023Q1`–`2024Q1`).
 
 ### Tracked KPIs & Verified Figures
-- **Measures & KPIs:** `Totalrevenue`, `Totalcost`, `Totalprofit`, `Sum of Sales`, `Sum of Target achivement`, `totalsale`, `totalsale Goal`, and `totalsale Status` (`1`, `0`, `-1`).
-- **Regional Revenue & Profit Summary (Verified from Workbook):**
+- **Power Pivot KPIs (`KPI-applied.png`):** Daily `totalsale` (in `₹`), `Sum of Target achivement` (%), and traffic-light `totalsale Status` indicators (green, yellow, red circles) evaluated against the Power Pivot `totalsale` KPI (`Value`, `Goal`, `Status`).
+- **Regional Sales, Revenue & Profit Summary (Verified from `regionwise_data_chart.png` and Workbook):**
 
-| Region | Total Revenue | Total Profit |
+| Region | Sum of Sales / Revenue | Total Profit |
 | --- | ---: | ---: |
-| East | 186,135 | 152,630.70 |
-| South | 147,334 | 120,813.88 |
-| North | 142,258 | 116,651.56 |
-| West | 129,812 | 106,445.84 |
-| **Grand Total** | **605,539** | **496,541.98** |
+| East | ₹ 1,86,135.00 | 152,630.70 |
+| South | ₹ 1,47,334.00 | 120,813.88 |
+| North | ₹ 1,42,258.00 | 116,651.56 |
+| West | ₹ 1,29,812.00 | 106,445.84 |
+| **Grand Total** | **₹ 6,05,539.00** | **496,541.98** |
 
-- **Insight:** **East** leads all regions in both revenue (`186,135`, ~30.7% of total revenue) and profit (`152,630.70`), while **South** (`147,334`) and **North** (`142,258`) form a tight middle tier ahead of **West** (`129,812`).
-
----
-
-## How to Export & Add Screenshots
-
-Because `.pbix` and `.xlsx` files do not render previews natively on GitHub, export high-resolution PNG screenshots into `screenshots/` so the image links above display directly in this README:
-
-### Power BI Desktop (`powerbi/retail_sales_dashboard.pbix`)
-1. Open `powerbi/retail_sales_dashboard.pbix` in **Power BI Desktop**.
-2. Navigate to **Page 1**, **Page 2**, and **Page 3** in Report View (or export via **File → Export → Export to PDF**, then save each page as PNG, or capture clean 16:9 screenshots with `Win + Shift + S`).
-3. Save them into `screenshots/` with these exact filenames:
-   - `screenshots/powerbi_page1_overview.png`
-   - `screenshots/powerbi_page2_time_and_metrics.png`
-   - `screenshots/powerbi_page3_ai_decomposition.png`
-
-### Microsoft Excel (`excel/sales_kpi_dashboard.xlsx`)
-1. Open `excel/sales_kpi_dashboard.xlsx` in **Microsoft Excel**.
-2. Select the `Dashboard` / `combo chart` and `kpi-visual` tabs (hide gridlines via **View → Gridlines** for a cleaner look) and capture clean screenshots.
-3. Save them into `screenshots/` with these exact filenames:
-   - `screenshots/excel_dashboard_overview.png`
-   - `screenshots/excel_kpi_visuals.png`
-
-4. Commit and push the added images:
-   ```bash
-   git add screenshots/*.png
-   git commit -m "Add Power BI and Excel dashboard screenshots"
-   git push
-   ```
+- **Insight:** **East** leads all regions in both sales/revenue (`₹ 1,86,135.00`, ~30.7% of total) and profit (`152,630.70`), ahead of **South** (`₹ 1,47,334.00`), **North** (`₹ 1,42,258.00`), and **West** (`₹ 1,29,812.00`).
