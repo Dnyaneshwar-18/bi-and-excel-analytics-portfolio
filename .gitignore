@@ -1,0 +1,6 @@
+# OS & Office temp lock files
+~$*.xlsx
+~$*.pbix
+.DS_Store
+Thumbs.db
+desktop.ini
